@@ -1,4 +1,5 @@
 """Validaciones de datos de entrada para Mesa de Partes Digital-Sismo."""
+import unicodedata
 
 DISTRITOS_LIMA = [
     "Ancón", "Ate", "Barranco", "Breña", "Carabayllo", "Chaclacayo",
@@ -14,6 +15,12 @@ DISTRITOS_LIMA = [
 ]
 
 ESTADOS_VIVIENDA = ["colapsada", "inhabitable", "leve"]
+
+
+def sin_tildes(texto):
+    """Quita las tildes y pasa a minúsculas (Rímac -> rimac)."""
+    normal = unicodedata.normalize("NFD", texto)
+    return "".join(c for c in normal if unicodedata.category(c) != "Mn").lower()
 
 
 def validar_dni():
@@ -38,9 +45,9 @@ def pedir_nombre():
 def pedir_distrito():
     """Verifica que el distrito pertenezca a Lima Metropolitana."""
     while True:
-        texto = input("Ingrese distrito de Lima: ").strip().lower()
+        texto = sin_tildes(input("Ingrese distrito de Lima: ").strip())
         for distrito in DISTRITOS_LIMA:
-            if distrito.lower() == texto:
+            if sin_tildes(distrito) == texto:
                 return distrito
         print("[!] Distrito no pertenece a Lima Metropolitana.")
 
