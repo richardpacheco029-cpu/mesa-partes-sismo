@@ -5,7 +5,9 @@ from datetime import datetime
 import validaciones
 from prioridades import calcular_prioridad
 
-ARCHIVO = "expedientes_sismo.txt"
+CARPETA = os.path.dirname(os.path.abspath(__file__))  # carpeta del programa
+NOMBRE_ARCHIVO = "expedientes_sismo.txt"
+ARCHIVO = os.path.join(CARPETA, NOMBRE_ARCHIVO)
 expedientes = []  # lista de diccionarios (memoria durante la ejecución)
 
 
@@ -62,7 +64,7 @@ def registrar_solicitud():
     }
     expedientes.append(expediente)
     guardar_en_archivo(expediente)
-    print(">> Registro guardado en", ARCHIVO)
+    print(">> Registro guardado en", NOMBRE_ARCHIVO)
     print(">> Código:", expediente["codigo"],
           "| Prioridad asignada:", expediente["prioridad"])
     return expediente

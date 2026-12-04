@@ -1,6 +1,13 @@
 """Mesa de Partes Digital-Sismo - programa principal (menú)."""
+import sys
+
 import expedientes
 import reportes
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")  # tildes correctas en la terminal
+except AttributeError:
+    pass
 
 
 def mostrar_menu():

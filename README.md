@@ -18,8 +18,10 @@ de gran magnitud en Lima Metropolitana (curso Fundamentos de Programación, UPN 
 | `expedientes.py` | `registrar_solicitud()`, `guardar_en_archivo()`, `cargar_expedientes()`, `buscar_expediente()` |
 | `reportes.py` | `generar_reporte()` |
 
-## Ejecutar
-```
-pip install matplotlib
-python main.py
-```
+## Ejecutar en Visual Studio Code
+1. Instalar Python 3 (marcar "Add Python to PATH") y Visual Studio Code con la extensión Python.
+2. Archivo > Abrir carpeta > seleccionar esta carpeta.
+3. Abrir `main.py` y pulsar el botón de "play" (Run Python File) de arriba a la derecha.
+   También sirve en la terminal: `python main.py` (o `py main.py` en Windows).
+4. Opcional, solo para el gráfico: `pip install matplotlib`. Sin matplotlib el programa
+   funciona igual y solo omite la imagen .png.
