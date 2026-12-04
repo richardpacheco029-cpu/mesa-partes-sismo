@@ -63,7 +63,8 @@ def registrar_solicitud():
     expedientes.append(expediente)
     guardar_en_archivo(expediente)
     print(">> Registro guardado en", ARCHIVO)
-    print(">> Código:", expediente["codigo"], "| Prioridad asignada:", expediente["prioridad"])
+    print(">> Código:", expediente["codigo"],
+          "| Prioridad asignada:", expediente["prioridad"])
     return expediente
 
 
